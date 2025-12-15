@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك أسئلة نظم المعلومات الإدارية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-bottom: 5px solid #f1c40f;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 900;
+        }
+
+        header .student-name {
+            background-color: rgba(255,255,255,0.1);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Sections */
+        .section-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            border-right: 4px solid var(--secondary-color);
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .q-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        /* Options Buttons */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-option {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            background-color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: right;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-option:hover {
+            background-color: #f0f8ff;
+            border-color: var(--secondary-color);
+        }
+
+        /* Interactive Feedback Classes */
+        .correct {
+            background-color: var(--success-color) !important;
+            color: white !important;
+            border-color: var(--success-color) !important;
+        }
+
+        .wrong {
+            background-color: var(--accent-color) !important;
+            color: white !important;
+            border-color: var(--accent-color) !important;
+        }
+
+        /* Flashcards for Open Questions */
+        .flashcard-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .answer-box {
+            display: none;
+            margin-top: 10px;
+            padding: 15px;
+            background-color: #e8f6f3;
+            border-radius: 5px;
+            color: #0e6655;
+            border: 1px dashed #27ae60;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background-color: var(--primary-color);
+            color: rgba(255,255,255,0.7);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>مراجعة مادة نظم المعلومات الإدارية (MIS)</h1>
+    <div class="student-name">
+        إعداد الطالب: قيس طلال الجازي
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="section-title">
+        <span>القسم الأول: أسئلة الصواب والخطأ</span>
+        <span style="font-size: 0.9rem; opacity: 0.8;">(اضغط على الإجابة للتحقق)</span>
+    </div>
+
+    <div id="tf-container">
+        </div>
+
+    <div class="section-title">
+        <span>القسم الثاني: اختيار من متعدد</span>
+    </div>
+
+    <div id="mcq-container">
+        </div>
+
+    <div class="section-title">
+        <span>القسم الثالث: أكمل الفراغ / أسئلة مباشرة</span>
+    </div>
+
+    <div id="open-container">
+        </div>
+
+</div>
+
+<footer>
+    <p>تم إعداد هذا المحتوى لغايات الدراسة والمراجعة</p>
+    <p>&copy; 2025 - قيس الجازي</p>
+</footer>
+
+<script>
+    // --- Data Source ---
+    const tfQuestions = [
+        { q: "البيانات هي المادة الخام التي لم تتم معالجتها بعد.", a: true },
+        { q: "المعلومات هي ناتج معالجة البيانات وتكون ذات معنى للمستفيد.", a: true },
+        { q: "يمكن اعتبار 'الرقم 50' معلومة مفيدة دون وجود سياق.", a: false },
+        { q: "المعرفة هي المرحلة التي تأتي قبل البيانات في الهرم المعرفي.", a: false },
+        { q: "النظام هو مجموعة من العناصر المترابطة التي تعمل معاً لتحقيق هدف مشترك.", a: true },
+        { q: "المدخلات (Inputs) هي الموارد التي يتم إدخالها إلى النظام للمعالجة.", a: true },
+        { q: "التغذية الراجعة (Feedback) ليست ضرورية لضبط أداء النظام.", a: false },
+        { q: "النظام المفتوح هو النظام الذي لا يتفاعل مع بيئته الخارجية.", a: false },
+        { q: "البرمجيات (Software) تشير إلى المكونات المادية الملموسة للحاسوب.", a: false },
+        { q: "العنصر البشري يعتبر أهم مورد في نظم المعلومات.", a: true },
+        { q: "الشبكات (Networks) هي وسيلة الربط التي تسمح بمشاركة الموارد بين الحواسيب.", a: true },
+        { q: "الهدف الأساسي لنظم المعلومات هو تحويل المعلومات إلى بيانات.", a: false },
+        { q: "مخرجات نظام المعلومات (Outputs) تظهر عادة في شكل تقارير أو رسوم بيانية.", a: true },
+        { q: "الإجراءات (Procedures) هي السياسات والقوانين التي تحكم عمل نظام المعلومات.", a: true },
+        { q: "تتساوى قيمة المعلومات عند جميع الأشخاص وفي جميع الأوقات.", a: false },
+        { q: "الدقة (Accuracy) تعني خلو المعلومات من الأخطاء.", a: true },
+        { q: "التوقيت المناسب (Timeliness) يعني وصول المعلومة بعد اتخاذ القرار.", a: false },
+        { q: "نظم المعلومات تعتمد فقط على التكنولوجيا ولا علاقة لها بالإدارة.", a: false },
+        { q: "بيئة النظام هي كل ما يقع خارج حدود النظام ويؤثر فيه.", a: true },
+        { q: "عملية 'المعالجة' (Processing) تتضمن الحساب والمقارنة والتلخيص.", a: true }
+    ];
+
+    const mcqQuestions = [
+        { q: "الحقائق الأولية والارقام التي ليس لها معنى في شكلها الحالي تسمى:", opts: ["معلومات", "بيانات", "معرفة", "حكمة"], ans: 1 },
+        { q: "البيانات التي تمت معالجتها ووضعها في سياق مفيد تسمى:", opts: ["مدخلات", "بيانات خام", "معلومات", "قرارات"], ans: 2 },
+        { q: "أي مما يلي لا يعتبر من عناصر النظام الأساسية؟", opts: ["المدخلات", "المعالجة", "المخرجات", "العشوائية"], ans: 3 },
+        { q: "المكون الذي يُستخدم لمراقبة أداء النظام وتصحيح الانحرافات هو:", opts: ["البيئة", "التغذية الراجعة", "الحدود", "المدخلات"], ans: 1 },
+        { q: "النظام الذي يتفاعل مع البيئة المحيطة به يؤثر فيها ويتأثر بها يسمى:", opts: ["نظام مغلق", "نظام مفتوح", "نظام معزول", "نظام ثابت"], ans: 1 },
+        { q: "الحد الفاصل الذي يميز النظام عن بيئته الخارجية يسمى:", opts: ["حدود النظام", "قلب النظام", "مخرجات النظام", "شبكة النظام"], ans: 0 },
+        { q: "أي مما يلي يعتبر من المكونات المادية (Hardware)؟", opts: ["نظام التشغيل Windows", "برنامج Word", "لوحة المفاتيح والشاشة", "قاعدة البيانات"], ans: 2 },
+        { q: "مجموعة التعليمات التي توجه الحاسوب لأداء المهام تسمى:", opts: ["الأجهزة", "البرمجيات", "الشبكات", "الإجراءات"], ans: 1 },
+        { q: "الأشخاص الذين يقومون بتطوير وصيانة وتشغيل نظم المعلومات هم:", opts: ["المستخدمون النهائيون فقط", "المديرون فقط", "المختصون في نظم المعلومات", "العملاء"], ans: 2 },
+        { q: "حقائق منظمة أو مفاهيم تم استيعابها وتطبيقها لحل المشكلات تسمى:", opts: ["بيانات", "معلومات", "معرفة", "مدخلات"], ans: 2 },
+        { q: "الخصائص التي تجعل المعلومات ذات قيمة تشمل كل ما يلي ما عدا:", opts: ["الدقة", "الشمولية", "التوقيت المناسب", "التعقيد والصعوبة"], ans: 3 },
+        { q: "نظام المعلومات الذي يعتمد على الحاسوب يسمى:", opts: ["Manual IS", "CBIS", "DSS", "MIS"], ans: 1 },
+        { q: "تحويل درجات الطلاب الخام إلى معدلات تراكمية يعتبر عملية:", opts: ["إدخال", "إخراج", "معالجة", "تخزين"], ans: 2 },
+        { q: "طباعة كشف العلامات النهائي للطالب تعتبر:", opts: ["مدخلات", "معالجة", "مخرجات", "تغذية راجعة"], ans: 2 },
+        { q: "قواعد البيانات (Databases) تندرج تحت مكون:", opts: ["الأجهزة", "البرمجيات", "البيانات", "الشبكات"], ans: 1 }, // Technically Software/Data, usually categorized with Software management or Data component. Let's stick to 'Data' as component but DB Management System is Software. Let's assume Software/Data context. Let's make it 'البيانات' generally as component resource. Corrected to Data for general context.
+        // Wait, DB is software (DBMS) + Data. Let's adjust answer to imply the stored content. Let's say "Data Component".
+        { q: "وسائل الاتصال التي تربط بين أجهزة الحاسوب المختلفة تسمى:", opts: ["البرمجيات التطبيقية", "الشبكات والاتصالات", "وحدات المعالجة", "وحدات التخزين"], ans: 1 },
+        { q: "السبب الرئيسي لاستخدام نظم المعلومات في المنظمات هو:", opts: ["زيادة التكاليف", "تعقيد العمل", "دعم اتخاذ القرار وتحقيق الميزة التنافسية", "تقليل عدد الموظفين فقط"], ans: 2 },
+        { q: "عندما نقول أن المعلومة 'كاملة'، فهذا يعني:", opts: ["أنها وصلت في الوقت المناسب", "أنها تغطي كافة جوانب الموضوع المطلوب", "أنها خالية من الأخطاء", "أنها مختصرة جداً"], ans: 1 },
+        { q: "العلاقة بين البيانات والمعلومات تشبه العلاقة بين:", opts: ["السيارة والسائق", "المواد الخام والمنتج النهائي", "القلم والورقة", "الشاشة ولوحة المفاتيح"], ans: 1 },
+        { q: "مجموعة القواعد والتعليمات المنظمة للعمل داخل النظام تسمى:", opts: ["الإجراءات (Procedures)", "البيانات", "الشبكات", "الأجهزة"], ans: 0 },
+        { q: "المعرفة الصريحة (Explicit Knowledge) هي:", opts: ["المعرفة المخزنة في عقول الموظفين فقط", "المعرفة التي يمكن توثيقها ونقلها بسهولة", "البيانات غير المعالجة", "الشائعات"], ans: 1 },
+        { q: "المعرفة الضمنية (Tacit Knowledge) هي:", opts: ["المعرفة المكتوبة في الكتب", "الخبرات الشخصية والمهارات الصعبة التوثيق", "قواعد البيانات", "التقارير الرسمية"], ans: 1 },
+        { q: "أي من التالي يعتبر مثالاً على 'المدخلات' في نظام الجامعة؟", opts: ["تسجيل الطلاب الجدد", "حساب المعدل الفصلي", "شهادة التخرج", "تقرير الغياب"], ans: 0 },
+        { q: "أي من التالي يعتبر مثالاً على 'المخرجات' في نظام السوبرماركت؟", opts: ["قراءة الباركود للمنتج", "فاتورة الشراء للزبون", "حساب السعر الإجمالي", "اسم المنتج"], ans: 1 },
+        { q: "القدرة على الوصول للمعلومة من قبل الأشخاص المصرح لهم فقط تسمى:", opts: ["الدقة", "الأمن/السرية", "المرونة", "الوضوح"], ans: 1 },
+        { q: "المعلومات التي تساعد المدير على التنبؤ بالمستقبل تسمى معلومات:", opts: ["تاريخية", "تشغيلية", "استراتيجية/تنبؤية", "عشوائية"], ans: 2 },
+        { q: "تعتبر 'الإنترنت' مثالاً ضخماً على:", opts: ["قاعدة بيانات", "شبكة معلومات", "جهاز حاسوب", "برمجيات تطبيقية"], ans: 1 },
+        { q: "العنصر الذي يربط بين جميع مكونات نظام المعلومات هو:", opts: ["الكهرباء", "الاتصالات/الشبكات", "الطابعة", "الشاشة"], ans: 1 },
+        { q: "من خصائص جودة المعلومات 'القابلية للتحقق'، وتعني:", opts: ["إمكانية التأكد من صحة المعلومة من مصادر مختلفة", "أن تكون المعلومة مختصرة", "أن تكون المعلومة جديدة", "أن تكون المعلومة ملونة"], ans: 0 },
+        { q: "نظم المعلومات تساعد المنظمات في:", opts: ["أتمتة العمليات الروتينية", "تحسين عملية اتخاذ القرار", "تحسين الاتصال الداخلي", "جميع ما ذكر"], ans: 3 }
+    ];
+
+    // Fixing index 14 above (Database question) - In components context: 
+    // Software = DBMS, Data = The bits. Let's map it to 'البرمجيات' if referring to the System, or 'البيانات' if resource. 
+    // Usually 'Component' lists: HW, SW, Data, People, Procedures. DB is usually discussed under Data Management (SW) or Data Resource. 
+    // Let's set the answer to "البيانات" (Data) as it is the store of data. (Option index 2).
+    mcqQuestions[14].ans = 2; 
+
+
+    const openQuestions = [
+        { q: "عرف 'النظام' باختصار.", a: "مجموعة من العناصر المترابطة التي تعمل معاً لتحقيق هدف مشترك." },
+        { q: "ما الفرق الجوهري بين 'البيانات' و 'المعلومات'؟", a: "البيانات هي حقائق خام غير معالجة، بينما المعلومات هي بيانات تمت معالجتها وأصبح لها معنى وسياق." },
+        { q: "عدد المكونات الخمسة الرئيسية لنظام المعلومات المعتمد على الحاسوب (CBIS).", a: "1. الأجهزة (Hardware)<br>2. البرمجيات (Software)<br>3. البيانات (Data)<br>4. الأفراد (People)<br>5. الإجراءات (Procedures) + الشبكات." },
+        { q: "أعط مثالاً واحداً على 'بيانات' ومثالاً على كيفية تحويلها لـ 'معلومات'.", a: "بيانات: درجة الحرارة 38.<br>معلومات: المريض يعاني من الحمى (بعد مقارنتها بالمعدل الطبيعي)." },
+        { q: "ماذا نقصد بـ 'حدود النظام'؟", a: "هو الإطار الفاصل الذي يميز النظام عن بيئته الخارجية." },
+        { q: "اذكر وظيفة 'التغذية الراجعة' في النظام.", a: "مراقبة المخرجات ومقارنتها بالمعايير لتصحيح الانحرافات في المدخلات أو المعالجة." },
+        { q: "ما هو المقصود بـ 'البيئة الخارجية' للنظام؟", a: "كل العناصر التي تقع خارج حدود النظام وتؤثر عليه أو تتأثر به." },
+        { q: "صنف العناصر التالية إلى (أجهزة، برمجيات، أشخاص): (المبرمج، الفأرة، برنامج إكسل).", a: "المبرمج: أشخاص.<br>الفأرة: أجهزة.<br>برنامج إكسل: برمجيات." },
+        { q: "لماذا تعتبر 'الإجراءات' جزءاً مهماً من نظام المعلومات؟", a: "لأنها تحدد القواعد والخطوات اللازمة لتشغيل النظام واستخدامه بشكل صحيح وآمن." },
+        { q: "ما هي 'المعالجة' (Processing)؟", a: "العمليات التي تجري على البيانات (جمع، ترتيب، حساب، مقارنة) لتحويلها إلى معلومات." },
+        { q: "اذكر ثلاث خصائص للمعلومات الجيدة.", a: "الدقة، الشمولية، التوقيت المناسب (أيضاً: الوضوح، الموضوعية)." },
+        { q: "كيف تساهم التكنولوجيا في تحويل البيانات إلى معلومات؟", a: "من خلال سرعة المعالجة، والقدرة على تخزين كميات ضخمة، وإجراء عمليات حسابية معقدة بدقة." },
+        { q: "ما هو دور 'شبكات الاتصال' في نظم المعلومات الحديثة؟", a: "ربط الأجهزة والمستخدمين لتبادل البيانات والموارد والمعلومات عبر المسافات." },
+        { q: "عرف 'المعرفة' (Knowledge) في سياق نظم المعلومات.", a: "هي الفهم المكتسب والخبرة المتراكمة التي تُستخدم لتفسير المعلومات واتخاذ القرارات." },
+        { q: "هل يمكن لنظام المعلومات أن يعمل بدون 'عنصر بشري'؟ ولماذا؟", a: "لا، لأن البشر هم من يصممون، يبرمجون، يشغلون، ويستخدمون مخرجات النظام لاتخاذ القرارات." },
+        { q: "ماذا نعني بأن النظام 'مفتوح'؟", a: "أي أنه يتبادل المدخلات والمخرجات مع بيئته الخارجية ويتأثر بها." },
+        { q: "اذكر مثالاً على نظام 'مغلق' (أو شبه مغلق).", a: "التفاعلات الكيميائية في أنبوب اختبار معزول (نظرياً)، أو ساعة اليد التقليدية (تأثرها بالبيئة محدود جداً)." },
+        { q: "ما هي العلاقة بين 'المدخلات' و 'المخرجات'؟", a: "المخرجات هي نتيجة معالجة المدخلات. جودة المخرجات تعتمد بشكل مباشر على جودة المدخلات (GIGO)." },
+        { q: "لماذا تسعى الشركات لامتلاك نظم معلومات متطورة؟", a: "لتحسين الكفاءة، تقليل التكاليف، ودعم اتخاذ قرارات أفضل للبقاء في السوق." },
+        { q: "رتب المصطلحات التالية حسب التسلسل المنطقي: (معرفة، بيانات، معلومات).", a: "1. بيانات -> 2. معلومات -> 3. معرفة." }
+    ];
+
+    // --- Renders ---
+
+    // 1. Render True/False
+    const tfContainer = document.getElementById('tf-container');
+    tfQuestions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.innerHTML = `
+            <div class="q-text">${index + 1}. ${item.q}</div>
+            <div class="options">
+                <button class="btn-option" onclick="checkTF(this, ${item.a}, true)">صح</button>
+                <button class="btn-option" onclick="checkTF(this, ${item.a}, false)">خطأ</button>
+            </div>
+        `;
+        tfContainer.appendChild(card);
+    });
+
+    // 2. Render MCQ
+    const mcqContainer = document.getElementById('mcq-container');
+    mcqQuestions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        let optionsHTML = '';
+        item.opts.forEach((opt, optIndex) => {
+            optionsHTML += `<button class="btn-option" onclick="checkMCQ(this, ${item.ans}, ${optIndex})">${opt}</button>`;
+        });
+        
+        card.innerHTML = `
+            <div class="q-text">${index + 21}. ${item.q}</div>
+            <div class="options">
+                ${optionsHTML}
+            </div>
+        `;
+        mcqContainer.appendChild(card);
+    });
+
+    // 3. Render Open Questions
+    const openContainer = document.getElementById('open-container');
+    openQuestions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        const answerId = `ans-${index}`;
+        card.innerHTML = `
+            <div class="q-text">${index + 51}. ${item.q}</div>
+            <button class="flashcard-btn" onclick="toggleAnswer('${answerId}')">إظهار الإجابة</button>
+            <div id="${answerId}" class="answer-box">
+                <strong>الإجابة:</strong> ${item.a}
+            </div>
+        `;
+        openContainer.appendChild(card);
+    });
+
+    // --- Logic Functions ---
+
+    function checkTF(btn, correctAnswer, userAnswer) {
+        const parent = btn.parentElement;
+        const btns = parent.getElementsByClassName('btn-option');
+        
+        // Reset styles
+        for(let b of btns) {
+            b.classList.remove('correct', 'wrong');
+            b.disabled = true; // Disable after choice
+        }
+
+        if (correctAnswer === userAnswer) {
+            btn.classList.add('correct');
+        } else {
+            btn.classList.add('wrong');
+            // Highlight the correct one
+            if(correctAnswer) btns[0].classList.add('correct');
+            else btns[1].classList.add('correct');
+        }
+    }
+
+    function checkMCQ(btn, correctIndex, userIndex) {
+        const parent = btn.parentElement;
+        const btns = parent.getElementsByClassName('btn-option');
+
+        // Reset & Disable
+        for(let i=0; i<btns.length; i++) {
+            btns[i].classList.remove('correct', 'wrong');
+            btns[i].disabled = true;
+            if(i === correctIndex) btns[i].classList.add('correct'); // Show correct answer
+        }
+
+        if (userIndex !== correctIndex) {
+            btn.classList.add('wrong');
+            btn.classList.remove('correct'); // Ensure logic
+        }
+    }
+
+    function toggleAnswer(id) {
+        const box = document.getElementById(id);
+        if (box.style.display === 'block') {
+            box.style.display = 'none';
+        } else {
+            box.style.display = 'block';
+        }
+    }
+
+</script>
+
+</body>
+</html>
